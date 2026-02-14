@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>For Natalee – Cinematic Reveal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#0f0f15;
+  --bg2:#1a1a2e;
+  --glow:#ff7ac6;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  background:linear-gradient(-45deg,var(--bg1),var(--bg2),#161625,#1f1f2e);
+  background-size:400% 400%;
+  animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+#canvas{
+  font-family:'Prompt', sans-serif;
+  font-size:40px;
+  text-align:center;
+  color:#fff;
+  letter-spacing:2px;
+  position:relative;
+  z-index:2;
+  transition:transform .6s ease;
+}
+
+#canvas:hover{
+  transform:scale(1.05);
+}
+
+.word{
+  opacity:0;
+  transform:scale(.8);
+  animation:fadeIn .8s forwards;
+}
+
+@keyframes fadeIn{
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+.glow{
+  text-shadow:
+    0 0 10px var(--glow),
+    0 0 20px var(--glow),
+    0 0 40px var(--glow);
+}
+
+.particle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:#ffffff22;
+  border-radius:50%;
+  animation:float 10s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="canvas"></div>
+
+<script>
+const words = [
+  "มี",
+  "ความ",
+  "สุข",
+  "มาก",
+  "มาก",
+  "นะ",
+  "คน",
+  "ผอม",
+  "เหลือ",
+  "น้อย"
+];
+
+const canvas = document.getElementById("canvas");
+let index = 0;
+
+/* ==========================
+   PARTICLES
+========================== */
+for(let i=0;i<40;i++){
+  const p = document.createElement("div");
+  p.className = "particle";
+  p.style.left = Math.random()*100+"vw";
+  p.style.animationDuration = (6+Math.random()*6)+"s";
+  p.style.opacity = Math.random();
+  document.body.appendChild(p);
+}
+
+/* ==========================
+   WORD LOOP
+========================== */
+
+function showWord(){
+  canvas.innerHTML = "";
+
+  const span = document.createElement("span");
+  span.className = "word glow";
+  span.textContent = words[index];
+
+  canvas.appendChild(span);
+
+  index++;
+
+  if(index < words.length){
+    setTimeout(showWord, 900);
+  }else{
+    setTimeout(showFinal, 1200);
+  }
+}
+
+function showFinal(){
+  canvas.innerHTML = `
+    <div class="word glow">
+      มีความสุขมากมากนะ<br>
+      <span style="font-size:28px;opacity:.8;">คนผอมเหลือน้อย 💗</span>
+    </div>
+  `;
+}
+
+showWord();
+</script>
+
+</body>
+</html>
